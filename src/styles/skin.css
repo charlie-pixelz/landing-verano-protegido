@@ -145,6 +145,15 @@
   }
 }
 
+/* 560–899: el título no llega a los teléfonos (300px pegados a la derecha) */
+@media (min-width: 560px) and (max-width: 899px) {
+  .skin h2 {
+    max-width: min(420px, calc(100% - 290px));
+    font-size: clamp(28px, 4.4vw, 32px);
+    line-height: 1.375;
+  }
+}
+
 @media (max-width: 559px) {
   .skin {
     padding: 40px 0;
