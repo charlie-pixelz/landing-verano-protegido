@@ -1,0 +1,27 @@
+{
+ "preguntas":[
+  {"id":"piel","titulo":"¿Cómo es tu piel?","bajada":"Elige la opción que más se parezca a tu piel en un día normal.","opciones":[
+   {"id":"seca","titulo":"Seca","texto":"Se siente tirante","icono":"piel-seca","chip":"Piel seca"},
+   {"id":"mixta","titulo":"Mixta","texto":"Brillo en la zona T","icono":"piel-mixta","chip":"Piel mixta"},
+   {"id":"grasa","titulo":"Grasa","texto":"Brillo en todo el rostro","icono":"piel-grasa","chip":"Piel grasa"},
+   {"id":"sensible","titulo":"Sensible","texto":"Se enrojece con facilidad","icono":"piel-sensible","chip":"Piel sensible"}]},
+  {"id":"actividad","titulo":"¿Dónde vas a estar al sol?","bajada":"Elige la actividad en la que más vas a usar el protector.","opciones":[
+   {"id":"ciudad","titulo":"Ciudad","texto":"Trayectos y uso diario","icono":"ciudad","chip":"Uso en la ciudad"},
+   {"id":"playa","titulo":"Playa o piscina","texto":"Agua, arena y sudor","icono":"playa","chip":"Playa o piscina"},
+   {"id":"deporte","titulo":"Deporte","texto":"Correr, pedalear o entrenar","icono":"bici","chip":"Deporte"},
+   {"id":"montana","titulo":"Montaña","texto":"Altura, nieve y reflejo del sol","icono":"montana","chip":"Montaña"}]},
+  {"id":"zona","titulo":"¿Dónde lo vas a aplicar?","bajada":"Elige la zona que quieres proteger.","opciones":[
+   {"id":"rostro","titulo":"Rostro","texto":"Textura liviana para el día a día","icono":"rostro","chip":"Rostro"},
+   {"id":"cuerpo","titulo":"Cuerpo","texto":"Formatos grandes y en spray","icono":"cuerpo","chip":"Cuerpo"},
+   {"id":"ambos","titulo":"Rostro y cuerpo","texto":"Un solo producto para todo","icono":"escudo","chip":"Rostro y cuerpo","anchoCompleto":true}]}
+ ],
+ "productoSoloQuiz":{"id":"dermaluz","marca":"Dermaluz","nombre":"Protector facial toque seco FPS 50+ 50 ml","img":"producto-dermaluz.svg","precio":13290,"descuento":30},
+ "reglas":[
+  {"si":{"piel":"mixta","actividad":"ciudad","zona":"rostro"},"producto":"dermaluz"},
+  {"si":{"piel":"grasa","actividad":"ciudad","zona":"rostro"},"producto":"eucerin-oil-control"},
+  {"si":{"piel":"grasa","zona":"rostro"},"producto":"uriage-aqua-fluid"},
+  {"si":{"piel":"mixta","zona":"rostro"},"producto":"uriage-aqua-fluid"},
+  {"si":{"zona":"rostro"},"producto":"eucerin-pigment"},
+  {"si":{},"producto":"bananaboat-pack"}
+ ]
+}

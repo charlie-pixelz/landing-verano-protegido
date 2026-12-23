@@ -1,0 +1,15 @@
+/* Extraído del .fig. No inventar colores fuera de esta lista. */
+:root{
+  --verde-900:#063b34; --verde-800:#00594d; --verde-700:#00702b; --verde-600:#009739; --lima:#78d64b; --lima-texto:#0b4d1e; --lima-suave:#ddf5d0;
+  --verde-50:#e9f6f0; --verde-25:#f4fbf8;
+  --sol:#fdc602; --sol-texto:#4a3b00; --crema:#fff9e6;
+  --rojo-badge:#ff2e2e; --rojo-dcto:#e4002b; --azul-toast:#2774d3;
+  --tinta:#102b26; --texto:#1c2b28; --texto-2:#4b5652; --texto-3:#7a8580; --texto-4:#8e9794;
+  --borde:#e1e6e4; --borde-2:#c9d1ce; --gris-btn:#e6eae8; --gris-chip:#eef2f0; --gris-off:#a9b2af; --blanco:#fff;
+  --f-titulo:'Poppins',sans-serif; --f-texto:'Open Sans',sans-serif;
+  --r-sm:6px; --r-btn:8px; --r-card:12px; --r-opcion:14px; --r-panel:20px; --r-hero:24px; --r-pill:999px;
+  --sombra-card:0 2px 10px rgb(16 43 38/.07); --sombra-card-hover:0 10px 24px rgb(16 43 38/.14);
+  --sombra-panel:0 24px 48px rgb(0 0 0/.22); --sombra-header:0 2px 6px rgb(0 0 0/.04); --sombra-sticky:0 6px 16px rgb(16 43 38/.12);
+  --foco:0 0 0 2px #fff,0 0 0 4px #063b34;
+  --contenedor:1200px;
+}

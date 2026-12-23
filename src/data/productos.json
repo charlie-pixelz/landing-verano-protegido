@@ -1,0 +1,10 @@
+[
+ {"id":"nivea-uv-stick","marca":"Nivea","nombre":"Protector Solar Facial UV Stick 15g","img":"prod-nivea-uv-stick.webp","normal":14990,"precio":9990,"oferta":true,"agotado":true,"nuevo":false,"filtros":["rostro","deportistas"]},
+ {"id":"bananaboat-pack","marca":"Banana Boat","nombre":"Pack Protector Solar en Spray Aqua Sport + Aqua Kids","img":"prod-bananaboat-pack.webp","normal":null,"precio":15990,"oferta":false,"agotado":false,"nuevo":false,"filtros":["cuerpo","deportistas"]},
+ {"id":"isdin-after-sun","marca":"Isdin","nombre":"Post Solar After Sun Spray","img":"prod-isdin-after-sun.webp","normal":15890,"precio":10990,"oferta":true,"agotado":false,"nuevo":false,"filtros":["cuerpo"]},
+ {"id":"eucerin-pigment","marca":"Eucerin","nombre":"Protector Solar Pigment Control FPS 50+ 50ml","img":"prod-eucerin-pigment.webp","normal":24690,"precio":17283,"oferta":true,"agotado":false,"nuevo":false,"filtros":["rostro"]},
+ {"id":"eucerin-oil-control","marca":"Eucerin","nombre":"Protector Solar Facial Gel Crema Oil Control FPS 50+ 50ml","img":"prod-eucerin-oil-control.webp","normal":21990,"precio":14990,"oferta":true,"agotado":false,"nuevo":false,"filtros":["rostro"]},
+ {"id":"uriage-aqua-fluid","marca":"Uriage","nombre":"Protector Solar Facial Aqua Fluid Ultra-Mate FPS50+ Bariésun 50ml","img":"prod-uriage-aqua-fluid.webp","normal":null,"precio":25990,"oferta":false,"agotado":false,"nuevo":false,"filtros":["rostro"]},
+ {"id":"laroche-ninos","marca":"La Roche-Posay","nombre":"Protector Solar Niños Anthelios UV Mune 400 Dermo-Pediatrics Hydrating Lotion FPS50+","img":"prod-laroche-ninos.webp","normal":22990,"precio":18392,"oferta":true,"agotado":false,"nuevo":false,"filtros":["ninos"]},
+ {"id":"eucerin-ninos-spray","marca":"Eucerin","nombre":"Protector Solar Para Niños Spray Sun Trigger 250ml","img":"prod-eucerin-ninos-spray.webp","normal":22990,"precio":16093,"oferta":true,"agotado":false,"nuevo":true,"filtros":["ninos","cuerpo"]}
+]

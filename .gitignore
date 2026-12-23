@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.claude
+# Material de trabajo: no se publica
+*.fig
+docs
+CLAUDE.md
