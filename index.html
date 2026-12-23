@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Verano protegido · Prueba técnica</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23fdc602'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <script type="module" crossorigin src="./assets/index-BcjLqugm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BCUe_goC.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="aviso" id="aviso">
+  <p>🛵 Entregamos en 2 horas si compras hasta las 17:00 horas - Envío gratis en compras por sobre $45.000</p>
+  <button type="button" id="cerrar-aviso" aria-label="Cerrar aviso"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
+
+<div class="header-hueco">
+  <header class="header" id="header">
+    <div class="header__in">
+      <a class="marca" href="#inicio">
+        <img src="./img/logo-cruz-verde.svg" alt="Cruz Verde" width="201" height="28">
+        <span class="marca__sol"><span class="ic" data-ic="sol"></span></span>
+        <span class="marca__texto">Verano protegido</span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#productos">Productos</a>
+        <a href="#mas-vendidos">Más vendidos</a>
+        <a href="#encuentra-tu-protector">Encuentra tu protector</a>
+        <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<main id="contenido" tabindex="-1">
+  <!-- ZONA ABIERTA: entrada del hero (sol, productos en cascada, badge) -->
+  <section class="hero" id="inicio" aria-labelledby="t-hero">
+    <div class="hero__caja cont">
+      <div class="hero__fondo" aria-hidden="true"></div>
+      <div class="hero__texto">
+        <p class="hero__chip"><span class="ic" data-ic="sol"></span>Temporada de verano</p>
+        <h1 id="t-hero">Protégete del sol<br>todo el verano</h1>
+        <p class="hero__bajada">Hasta 30% de descuento en protectores solares, after sun y cuidado de la piel.</p>
+        <div class="hero__botones">
+          <a class="btn btn--blanco" href="#productos">Ver productos</a>
+          <a class="btn btn--linea" href="#encuentra-tu-protector">Encuentra tu protector</a>
+        </div>
+        <p class="hero__legal">Válido hasta el 28 de febrero de 2027 o hasta agotar stock.</p>
+      </div>
+      <div class="hero__arte">
+        <img class="hero__sol" src="./img/hero-sol.svg" alt="" width="600" height="520">
+        <img class="hero__p hero__p--isdin" src="./img/hero-isdin.webp" alt="Isdin Post Solar After Sun Spray" width="210" height="807">
+        <img class="hero__p hero__p--eucerin" src="./img/hero-eucerin.webp" alt="Protectores solares Eucerin Photoaging Control FPS 50" width="538" height="896">
+        <img class="hero__p hero__p--laroche" src="./img/hero-laroche.webp" alt="La Roche-Posay Anthelios Dermo-Pediatrics" width="333" height="738">
+      </div>
+      <p class="hero__badge"><span>Hasta</span> <strong>30%</strong> <span>DCTO</span></p>
+    </div>
+  </section>
+
+  <section class="productos" id="productos" aria-labelledby="t-productos">
+    <div class="cont">
+      <h2 class="titulo" id="t-productos">Protección para cada necesidad</h2>
+      <p class="bajada">Elige por zona del cuerpo o por tipo de uso. Precios exclusivos de la tienda online.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar productos"></div>
+      <!-- ZONA ABIERTA: transición al filtrar -->
+      <ul class="grilla" id="grilla"></ul>
+      <p class="solo-lector" id="conteo" aria-live="polite"></p>
+      <div class="centro"><button type="button" class="btn btn--sec" id="ver-mas">Ver más productos <span class="ic" data-ic="chevron-abajo"></span></button></div>
+    </div>
+  </section>
+
+  <section class="vendidos" id="mas-vendidos" aria-labelledby="t-vendidos">
+    <div class="cont">
+      <h2 class="titulo" id="t-vendidos">Más vendidos</h2>
+      <p class="bajada">Los favoritos de la temporada para cuidar tu piel.</p>
+      <ul class="carrusel" id="carrusel" tabindex="0" aria-label="Carrusel de productos más vendidos"></ul>
+      <div class="flechas">
+        <button type="button" id="ant" aria-label="Productos anteriores" aria-controls="carrusel"><span class="ic" data-ic="flecha-izq"></span></button>
+        <button type="button" id="sig" aria-label="Productos siguientes" aria-controls="carrusel"><span class="ic" data-ic="flecha-der"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="marcas" aria-labelledby="t-marcas">
+    <div class="cont">
+      <h2 id="t-marcas">Nuestras marcas destacadas</h2>
+      <ul class="marcas__grilla">
+        <li class="banner banner--ancho">
+          <span class="caja" style="--x:20;--y:35;--w:150;--h:85"><img src="./img/logo-purest.webp" alt="The Purest Solutions" width="217" height="164" loading="lazy" style="left:13.7%;top:1.6%;width:72.5%"></span>
+          <img src="./img/marca-purest-1.webp" alt="" width="230" height="527" loading="lazy" style="--x:249.2;--y:-61.6;--w:114.8">
+          <img src="./img/marca-purest-2.webp" alt="" width="237" height="534" loading="lazy" style="--x:337.9;--y:-34.6;--w:118.5">
+        </li>
+        <li class="banner banner--ancho">
+          <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="./img/logo-esthederm.webp" alt="Institut Esthederm" width="300" height="190" loading="lazy" style="left:0;top:0;width:100%"></span>
+          <img src="./img/marca-esthederm.webp" alt="" width="361" height="422" loading="lazy" style="--x:198.1;--y:-65;--w:302">
+        </li>
+        <li class="banner banner--rosa">
+          <img src="./img/marca-empirica.webp" alt="" width="390" height="430" loading="lazy" style="--x:175.1;--y:-15;--w:195">
+          <span class="caja" style="--x:31.7;--y:35;--w:150;--h:96"><img src="./img/logo-empirica.webp" alt="Empírica" width="468" height="183" loading="lazy" style="left:10.9%;top:26%;width:78.2%"></span>
+        </li>
+        <li class="banner">
+          <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="./img/logo-bioderma.webp" alt="Bioderma" width="219" height="166" loading="lazy" style="left:13.5%;top:6.2%;width:73%"></span>
+          <img src="./img/marca-bioderma-1.webp" alt="" width="202" height="466" loading="lazy" style="--x:201;--y:-31;--w:101">
+          <img src="./img/marca-bioderma-2.webp" alt="" width="144" height="270" loading="lazy" style="--x:282;--y:21;--w:72">
+        </li>
+        <li class="banner">
+          <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="./img/logo-martiderm.webp" alt="Martiderm" width="186" height="122" loading="lazy" style="left:19%;top:18%;width:62%"></span>
+          <img src="./img/marca-martiderm-1.webp" alt="" width="158" height="286" loading="lazy" style="--x:194.7;--y:11.9;--w:79">
+          <img src="./img/marca-martiderm-2.webp" alt="" width="184" height="368" loading="lazy" style="--x:270.7;--y:11.9;--w:92">
+        </li>
+      </ul>
+      <div class="centro"><button type="button" class="btn marcas__todas" data-demo>Ver todas las marcas</button></div>
+    </div>
+  </section>
+
+  <section class="skin" aria-labelledby="t-skin">
+    <div class="skin__caja cont">
+      <div class="skin__fondo" aria-hidden="true"></div>
+      <div class="skin__texto">
+        <h2 id="t-skin">Encuentra la <strong>rutina perfecta<br>para tu piel</strong> con Skin Analyzer</h2>
+        <button type="button" class="skin__btn" data-demo>Analizar mi piel</button>
+      </div>
+      <img class="skin__tel" src="./img/skin-analyzer-telefonos.webp" alt="Pantallas de Skin Analyzer en tres teléfonos" width="884" height="626" loading="lazy">
+      <span class="skin__chispa skin__chispa--1" aria-hidden="true">✨</span>
+      <span class="skin__chispa skin__chispa--2" aria-hidden="true">✨</span>
+    </div>
+  </section>
+
+  <section class="quiz" id="encuentra-tu-protector" aria-labelledby="t-quiz">
+    <div class="quiz__in cont">
+      <div class="quiz__intro">
+        <p class="quiz__sobre">Test de 1 minuto</p>
+        <h2 id="t-quiz">Encuentra tu protector ideal</h2>
+        <p class="quiz__bajada">Responde 3 preguntas y te recomendamos el protector para tu piel y tu rutina.</p>
+        <ul>
+          <li><span class="quiz__ic"><span class="ic" data-ic="rostro"></span></span><span><strong>Tu tipo de piel</strong>Seca, mixta, grasa o sensible</span></li>
+          <li><span class="quiz__ic"><span class="ic" data-ic="bici"></span></span><span><strong>Tu actividad</strong>Ciudad, playa, deporte o montaña</span></li>
+          <li><span class="quiz__ic"><span class="ic" data-ic="cuerpo"></span></span><span><strong>Zona del cuerpo</strong>Rostro, cuerpo o ambos</span></li>
+        </ul>
+      </div>
+      <!-- ZONA ABIERTA: progreso, feedback de selección, transición y resultado -->
+      <div class="quiz__panel" id="quiz"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="preguntas-frecuentes" aria-labelledby="t-faq">
+    <div class="faq__in cont">
+      <div class="faq__intro">
+        <img src="./img/faq-ilustracion.svg" alt="" width="220" height="200" loading="lazy">
+        <h2 id="t-faq">Preguntas frecuentes sobre protección solar</h2>
+        <p>¿Tienes otra duda? Escríbenos y te ayudamos a elegir.</p>
+      </div>
+      <div class="faq__lista" id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="pie"><strong>© 2025 Cruz Verde</strong>. Todos los derechos reservados.</p>
+  <p class="pie-nota">Prueba técnica de Carlos Pérez. No es un sitio oficial de Cruz Verde.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
