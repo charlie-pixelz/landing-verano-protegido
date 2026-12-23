@@ -3,8 +3,8 @@ import { ic } from './ui.js';
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 const CHECK = '<svg class="opcion__ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const barra = (llenos, clase = '') =>
-  `<div class="progreso ${clase}" aria-hidden="true">${[0, 1, 2].map((i) => `<i${i < llenos ? ' class="lleno"' : ''}></i>`).join('')}</div>`;
+const barra = (llenos) =>
+  `<div class="progreso" aria-hidden="true">${[0, 1, 2].map((i) => `<i${i < llenos ? ' class="lleno"' : ''}></i>`).join('')}</div>`;
 
 export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, productos) {
   const catalogo = [...productos, productoSoloQuiz];
@@ -43,7 +43,6 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
     const p = recomendar(reglas, catalogo, respuestas);
     const d = p.descuento ?? descuento(p.normal, p.precio);
     return `<div class="resultado">
-      ${barra(3, 'progreso--final')}
       <p class="paso__n">Tu resultado</p>
       <h3 id="quiz-titulo" tabindex="-1">Te recomendamos este protector</h3>
       <ul class="chips">${preguntas.map((q) => `<li>${elegida(q).chip}</li>`).join('')}</ul>
@@ -83,8 +82,8 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
     panel.style.minHeight = `${alto}px`;
   }
 
-  const animar = (cuadros, opciones) => {
-    const a = escena.animate(cuadros, { fill: 'both', ...opciones });
+  const animar = (cuadros, opciones, el = escena) => {
+    const a = el.animate(cuadros, { fill: 'both', ...opciones });
     const tope = new Promise((ok) => setTimeout(ok, opciones.duration + 100));
     return Promise.race([a.finished, tope]).then(() => a);
   };
@@ -97,10 +96,19 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
     const fin = n === preguntas.length;
     const mueve = !reducido.matches;
     let salida;
-    if (mueve) salida = await animar([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-32 * lado}px)` }], { duration: 110, easing: 'ease-in' });
+    let barras;
+    if (mueve && fin) {
+      /* Se llena la tercera barra y las tres se desvanecen junto con la última pregunta */
+      progreso.children[2].classList.add('lleno');
+      await new Promise((ok) => setTimeout(ok, 300));
+      [barras, salida] = await Promise.all([progreso, escena].map((el) => animar([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }, el)));
+    } else if (mueve) {
+      salida = await animar([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-32 * lado}px)` }], { duration: 110, easing: 'ease-in' });
+    }
     paso = n;
     pintar();
     salida?.cancel();
+    barras?.cancel();
     panel.querySelector('#quiz-titulo').focus({ preventScroll: true });
     if (panel.getBoundingClientRect().top < 56) panel.scrollIntoView({ block: 'start' });
     if (mueve) {
