@@ -1,8 +1,10 @@
+import { medir } from './analitica.js';
 import { descuento, precio, recomendar } from './logic.js';
 import { ic } from './ui.js';
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)');
-const CHECK = '<svg class="opcion__ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK =
+  '<svg class="opcion__ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const barra = (llenos) =>
   `<div class="progreso" aria-hidden="true">${[0, 1, 2].map((i) => `<i${i < llenos ? ' class="lleno"' : ''}></i>`).join('')}</div>`;
 
@@ -25,12 +27,16 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
       <h3 id="quiz-titulo" tabindex="-1">${q.titulo}</h3>
       <p class="paso__bajada" id="quiz-bajada">${q.bajada}</p>
       <div class="opciones" role="radiogroup" aria-labelledby="quiz-titulo" aria-describedby="quiz-bajada">
-        ${q.opciones.map((o) => `<label class="opcion${o.anchoCompleto ? ' opcion--ancha' : ''}">
+        ${q.opciones
+          .map(
+            (o) => `<label class="opcion${o.anchoCompleto ? ' opcion--ancha' : ''}">
           <input type="radio" name="${q.id}" value="${o.id}"${marcada === o.id ? ' checked' : ''}>
           <span class="opcion__ic">${ic(o.icono)}</span>
           <span><strong>${o.titulo}</strong>${o.texto}</span>
           ${CHECK}
-        </label>`).join('')}
+        </label>`,
+          )
+          .join('')}
       </div>
       <div class="paso__pie">
         <button type="button" class="volver"${n ? '' : ' disabled'}>${ic('flecha-izq')}Volver</button>
@@ -52,7 +58,7 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
           <p class="card__marca">${p.marca}</p>
           <p class="resultado__nombre">${p.nombre}</p>
           <p class="card__precio"><strong>${precio(p.precio)}</strong>${d ? `<span class="dcto">-${d}%</span>` : ''}</p>
-          <button type="button" class="resultado__btn" data-agregar="${p.nombre}">Agregar al carro</button>
+          <button type="button" class="resultado__btn" data-agregar="${p.nombre}" data-id="${p.id}" data-precio="${p.precio}">Agregar al carro</button>
         </div>
       </div>
       <button type="button" class="reiniciar">${ic('reiniciar')}Volver a empezar</button>
@@ -68,16 +74,23 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
   }
 
   /* El panel toma el alto de la pregunta más alta: no salta entre pasos */
-  function medir() {
+  function fijarAlto() {
     const copia = panel.cloneNode(false);
     copia.classList.remove('quiz__panel--resultado');
     copia.removeAttribute('id');
-    Object.assign(copia.style, { position: 'absolute', visibility: 'hidden', minHeight: '', width: `${panel.offsetWidth}px` });
+    Object.assign(copia.style, {
+      position: 'absolute',
+      visibility: 'hidden',
+      minHeight: '',
+      width: `${panel.offsetWidth}px`,
+    });
     panel.parentElement.append(copia);
-    const alto = Math.max(...preguntas.map((_, n) => {
-      copia.innerHTML = `${barra(0)}<div>${htmlPregunta(n)}</div>`;
-      return copia.offsetHeight;
-    }));
+    const alto = Math.max(
+      ...preguntas.map((_, n) => {
+        copia.innerHTML = `${barra(0)}<div>${htmlPregunta(n)}</div>`;
+        return copia.offsetHeight;
+      }),
+    );
     copia.remove();
     panel.style.minHeight = `${alto}px`;
   }
@@ -101,9 +114,19 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
       /* Se llena la tercera barra y las tres se desvanecen junto con la última pregunta */
       progreso.children[2].classList.add('lleno');
       await new Promise((ok) => setTimeout(ok, 300));
-      [barras, salida] = await Promise.all([progreso, escena].map((el) => animar([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }, el)));
+      [barras, salida] = await Promise.all(
+        [progreso, escena].map((el) =>
+          animar([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }, el),
+        ),
+      );
     } else if (mueve) {
-      salida = await animar([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-32 * lado}px)` }], { duration: 110, easing: 'ease-in' });
+      salida = await animar(
+        [
+          { opacity: 1, transform: 'none' },
+          { opacity: 0, transform: `translateX(${-32 * lado}px)` },
+        ],
+        { duration: 110, easing: 'ease-in' },
+      );
     }
     paso = n;
     pintar();
@@ -113,7 +136,15 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
     if (panel.getBoundingClientRect().top < 56) panel.scrollIntoView({ block: 'start' });
     if (mueve) {
       const desde = fin ? 'translateY(20px)' : `translateX(${32 * lado}px)`;
-      (await animar([{ opacity: 0, transform: desde }, { opacity: 1, transform: 'none' }], { duration: fin ? 360 : 140, easing: 'ease-out' })).cancel();
+      (
+        await animar(
+          [
+            { opacity: 0, transform: desde },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: fin ? 360 : 140, easing: 'ease-out' },
+        )
+      ).cancel();
     }
     ocupado = false;
   }
@@ -124,16 +155,30 @@ export function iniciarQuiz(panel, { preguntas, reglas, productoSoloQuiz }, prod
   });
   panel.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (elegida(preguntas[paso])) ir(paso + 1);
+    const respuesta = elegida(preguntas[paso]);
+    if (!respuesta || ocupado) return;
+    medir('quiz_paso', { paso: paso + 1, respuesta: respuesta.id });
+    if (paso === preguntas.length - 1) {
+      medir('quiz_completado', { producto: recomendar(reglas, catalogo, respuestas).nombre });
+    }
+    ir(paso + 1);
   });
   panel.addEventListener('click', (e) => {
     if (e.target.closest('.volver')) ir(paso - 1);
-    if (e.target.closest('.reiniciar') && !ocupado) { respuestas = {}; ir(0); }
+    if (e.target.closest('.reiniciar') && !ocupado) {
+      respuestas = {};
+      ir(0);
+    }
   });
 
   pintar();
-  medir();
-  document.fonts.ready.then(medir);
+  fijarAlto();
+  document.fonts.ready.then(fijarAlto);
   let ancho = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; medir(); } });
+  addEventListener('resize', () => {
+    if (innerWidth !== ancho) {
+      ancho = innerWidth;
+      fijarAlto();
+    }
+  });
 }

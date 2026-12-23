@@ -1,0 +1,374 @@
+/* Hero y su animación de entrada */
+
+.hero {
+  background: var(--crema);
+  padding: 120px 0 56px;
+}
+
+.hero__caja {
+  position: relative;
+  height: 440px;
+}
+
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--r-hero);
+  background: linear-gradient(126deg, #f8dcc8 -11.7%, #7f91e8 12.7%, #7f91e8 37.4%, #f8dcc8 101.9%);
+}
+
+.hero__fondo::before,
+.hero__fondo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+
+.hero__fondo::before {
+  width: 520px;
+  height: 520px;
+  left: 820px;
+  top: 180px;
+  opacity: 0.06;
+}
+
+.hero__fondo::after {
+  width: 260px;
+  height: 260px;
+  left: 420px;
+  top: -150px;
+  opacity: 0.05;
+}
+
+.hero__texto {
+  position: absolute;
+  left: 64px;
+  top: 45px;
+  width: 540px;
+  z-index: 1;
+  color: var(--blanco);
+}
+
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--r-pill);
+  background: var(--sol);
+  color: var(--sol-texto);
+  font: 600 13px/18px var(--f-titulo);
+}
+
+.hero__chip .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.hero h1 {
+  padding: 20px 0 16px;
+  font: 700 48px/56px var(--f-titulo);
+  letter-spacing: -0.5px;
+}
+
+.hero__bajada {
+  margin-bottom: 32px;
+  font: 400 18px/28px var(--f-titulo);
+  opacity: 0.92;
+}
+
+.hero__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero__legal {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.78;
+}
+
+.hero__arte {
+  position: absolute;
+  left: 552px;
+  top: -80px;
+  width: 600px;
+  aspect-ratio: 600/520;
+  pointer-events: none;
+}
+
+.hero__sol {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__p {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+.hero__p--isdin {
+  left: 19.67%;
+  top: 15.87%;
+  width: 17.8%;
+}
+
+.hero__p--eucerin {
+  left: 32.9%;
+  top: 10%;
+  width: 45.67%;
+}
+
+.hero__p--laroche {
+  left: 72.28%;
+  top: 22.75%;
+  width: 27.77%;
+}
+
+.hero__badge {
+  position: absolute;
+  z-index: 2;
+  left: 1052px;
+  top: -37px;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: -8deg;
+  border: 3px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--rojo-badge);
+  box-shadow: 0 8px 20px rgb(3 54 58/0.25);
+  color: var(--blanco);
+  font: 600 14px/16px var(--f-titulo);
+}
+
+.hero__badge strong {
+  font-size: 38px;
+  line-height: 40px;
+}
+
+.hero__badge span:last-child {
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* Entrada del hero: solo CSS, una vez, 1,2 s. Sin JS el contenido se ve igual */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__sol {
+    animation: sol 0.6s ease-out both;
+  }
+
+  .hero__p {
+    animation: sube 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  }
+
+  .hero__p--isdin {
+    animation-delay: 0.25s;
+  }
+
+  .hero__p--eucerin {
+    animation-delay: 0.34s;
+  }
+
+  .hero__p--laroche {
+    animation-delay: 0.43s;
+  }
+
+  .hero__badge {
+    animation: cae 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 0.7s both;
+  }
+}
+
+/* 900–1239: 2 columnas escaladas; --u equivale a 1px del diseño de 1200 */
+@media (min-width: 900px) and (max-width: 1239px) {
+  .hero {
+    --u: calc((100vw - 40px) / 1200);
+    padding-top: calc(120 * var(--u));
+  }
+
+  .hero__caja {
+    height: auto;
+    min-height: calc(440 * var(--u));
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__texto {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: calc(600 * var(--u));
+    padding: 24px 0 24px calc(48 * var(--u));
+  }
+
+  .hero h1 {
+    padding: 14px 0 12px;
+    font-size: calc(48 * var(--u));
+    line-height: 1.17;
+  }
+
+  .hero__bajada {
+    margin-bottom: 20px;
+    font-size: max(14px, calc(18 * var(--u)));
+    line-height: 1.55;
+  }
+
+  .hero__botones {
+    gap: 12px;
+  }
+
+  .hero__botones .btn {
+    min-height: 44px;
+    padding: 0 calc(24 * var(--u));
+    font-size: max(13px, calc(16 * var(--u)));
+  }
+
+  .hero__legal {
+    margin-top: 14px;
+    font-size: 11px;
+  }
+
+  .hero__arte {
+    left: calc(564 * var(--u));
+    top: calc(-80 * var(--u));
+    width: calc(600 * var(--u));
+  }
+
+  .hero__badge {
+    left: calc(1052 * var(--u));
+    top: calc(-37 * var(--u));
+    width: calc(120 * var(--u));
+    height: calc(120 * var(--u));
+    font-size: calc(14 * var(--u));
+    line-height: 1.15;
+  }
+
+  .hero__badge strong {
+    font-size: calc(38 * var(--u));
+    line-height: 1.05;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    padding: 40px 0 56px;
+  }
+
+  .hero__caja {
+    height: auto;
+    padding: 20px;
+  }
+
+  .hero__texto {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: auto;
+    max-width: 520px;
+  }
+
+  .hero__arte {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: min(520px, 100%);
+    margin: 8px auto -12px;
+    translate: -6% 0;
+  }
+
+  .hero__badge {
+    left: auto;
+    right: 15px;
+    top: -30px;
+    width: 100px;
+    height: 100px;
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .hero__badge strong {
+    font-size: 31px;
+    line-height: 33px;
+  }
+}
+
+@media (max-width: 559px) {
+  .hero__caja {
+    padding-top: 48px;
+  }
+
+  .hero h1 {
+    padding: 20px 0 12px;
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .hero__bajada {
+    margin-bottom: 24px;
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  .hero__botones {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero__legal {
+    margin-top: 16px;
+    font-size: 11px;
+  }
+
+  .hero__arte {
+    width: 100%;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero h1 {
+    font-size: 31px;
+    line-height: 38px;
+  }
+
+  .hero__badge {
+    width: 88px;
+    height: 88px;
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  .hero__badge strong {
+    font-size: 27px;
+    line-height: 29px;
+  }
+}
+
+@keyframes sol {
+  from {
+    opacity: 0;
+    transform: translateY(90px) scale(0.7);
+  }
+}
+
+@keyframes sube {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes cae {
+  from {
+    opacity: 0;
+    transform: translateY(-70px) rotate(-120deg);
+  }
+}

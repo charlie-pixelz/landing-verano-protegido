@@ -1,0 +1,297 @@
+/*
+ * Marcas destacadas
+ *
+ * Cada banner es un lienzo de 171 de alto con las medidas del diseño. La caja del
+ * logo y las fotos se ubican con --x, --y (esquina superior izquierda), --w (ancho)
+ * y --h (alto, solo la caja), y se convierten a % para escalar con el banner.
+ * --bw es el ancho del lienzo: 389.33 en los banners angostos y 592 en los anchos.
+ *
+ * Bajo 1100px el lienzo pasa a 350x168 y --mx, --my, --mw reemplazan a --x, --y, --w
+ * (si no se declaran, se usan los de desktop).
+ */
+
+.marcas {
+  padding: 48px 0 60px;
+}
+
+.marcas h2 {
+  font: 700 32px/48px var(--f-titulo);
+  color: #000;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.marcas__grilla {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 23px 0;
+}
+
+.banner {
+  --bw: 389.33;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  grid-column: span 2;
+  aspect-ratio: 389.33/171;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(270deg, #f8f2c8 0%, #ffd292 100%);
+}
+
+.banner--ancho {
+  --bw: 592;
+  grid-column: span 3;
+  aspect-ratio: 592/171;
+}
+
+.banner--rosa {
+  background: linear-gradient(90deg, #e8b7ad 14.1%, #f0c594 100%);
+}
+
+.banner > img,
+.caja {
+  position: absolute;
+  left: calc(var(--x) / var(--bw) * 100%);
+  top: calc(var(--y) / 171 * 100%);
+  width: calc(var(--w) / var(--bw) * 100%);
+}
+
+.banner > img {
+  height: auto;
+  max-width: none;
+}
+
+.caja {
+  height: calc(var(--h) / 171 * 100%);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--blanco);
+}
+
+.caja img {
+  position: absolute;
+  height: auto;
+}
+
+.marcas__todas {
+  width: 300px;
+  background: var(--blanco);
+  border-color: var(--verde-600);
+  color: var(--verde-600);
+  font: 700 18px var(--f-texto);
+}
+
+.marcas__todas:hover {
+  background: var(--verde-50);
+}
+
+/* The Purest Solutions */
+.banner--purest .caja {
+  --x: 20;
+  --y: 35;
+  --w: 150;
+  --h: 85;
+}
+
+.banner--purest .caja img {
+  left: 13.7%;
+  top: 1.6%;
+  width: 72.5%;
+}
+
+.banner--purest .banner__foto--1 {
+  --x: 249.2;
+  --y: -61.6;
+  --w: 114.8;
+  --mx: 192;
+  --my: 16;
+  --mw: 76;
+}
+
+.banner--purest .banner__foto--2 {
+  --x: 337.9;
+  --y: -34.6;
+  --w: 118.5;
+  --mx: 250;
+  --my: 6;
+  --mw: 82;
+}
+
+/* Institut Esthederm */
+.banner--esthederm .caja {
+  --x: 20;
+  --y: 35;
+  --w: 150;
+  --h: 95;
+}
+
+.banner--esthederm .caja img {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.banner--esthederm .banner__foto--1 {
+  --x: 198.1;
+  --y: -65;
+  --w: 302;
+  --mx: 172;
+  --my: -15;
+  --mw: 190;
+}
+
+/* Empírica: la foto va debajo de la caja */
+.banner--empirica .banner__foto--1 {
+  --x: 175.1;
+  --y: -15;
+  --w: 195;
+  --mx: 155;
+  --my: -12;
+  --mw: 185;
+}
+
+.banner--empirica .caja {
+  --x: 31.7;
+  --y: 35;
+  --w: 150;
+  --h: 96;
+}
+
+.banner--empirica .caja img {
+  left: 10.9%;
+  top: 26%;
+  width: 78.2%;
+}
+
+/* Bioderma */
+.banner--bioderma .caja {
+  --x: 20;
+  --y: 35;
+  --w: 150;
+  --h: 95;
+}
+
+.banner--bioderma .caja img {
+  left: 13.5%;
+  top: 6.2%;
+  width: 73%;
+}
+
+.banner--bioderma .banner__foto--1 {
+  --x: 201;
+  --y: -31;
+  --w: 101;
+  --mx: 192;
+  --my: -10;
+  --mw: 88;
+}
+
+.banner--bioderma .banner__foto--2 {
+  --x: 282;
+  --y: 21;
+  --w: 72;
+  --mx: 266;
+  --my: 38;
+  --mw: 62;
+}
+
+/* Martiderm */
+.banner--martiderm .caja {
+  --x: 20;
+  --y: 35;
+  --w: 150;
+  --h: 95;
+}
+
+.banner--martiderm .caja img {
+  left: 19%;
+  top: 18%;
+  width: 62%;
+}
+
+.banner--martiderm .banner__foto--1 {
+  --x: 194.7;
+  --y: 11.9;
+  --w: 79;
+  --mx: 188;
+  --mw: 74;
+}
+
+.banner--martiderm .banner__foto--2 {
+  --x: 270.7;
+  --y: 11.9;
+  --w: 92;
+  --mx: 258;
+  --mw: 84;
+}
+
+@media (max-width: 1099px) {
+  .marcas__grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .banner,
+  .banner--ancho {
+    grid-column: span 1;
+    aspect-ratio: 350/168;
+  }
+
+  .banner > img,
+  .caja {
+    left: calc(var(--mx, var(--x)) / 350 * 100%);
+    top: calc(var(--my, var(--y)) / 168 * 100%);
+    width: calc(var(--mw, var(--w)) / 350 * 100%);
+  }
+
+  .banner .caja {
+    --mx: 20;
+    height: calc(var(--h) / 168 * 100%);
+  }
+}
+
+/* 560–1099: el último banner (Martiderm) ocupa las 2 columnas, en un lienzo de 592x171 */
+@media (min-width: 560px) and (max-width: 1099px) {
+  .banner:last-child {
+    grid-column: 1/-1;
+    aspect-ratio: 592/171;
+  }
+
+  .banner:last-child .caja {
+    left: 3.38%;
+    top: 20.47%;
+    width: 25.34%;
+    height: 55.56%;
+  }
+
+  .banner:last-child > img {
+    top: 7%;
+  }
+
+  .banner:last-child > img:nth-of-type(1) {
+    left: 54%;
+    width: 13.34%;
+  }
+
+  .banner:last-child > img:nth-of-type(2) {
+    left: 67.6%;
+    width: 15.54%;
+  }
+}
+
+@media (max-width: 559px) {
+  .marcas {
+    padding: 48px 0;
+  }
+
+  .marcas__grilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marcas__todas {
+    width: 100%;
+    max-width: 300px;
+  }
+}

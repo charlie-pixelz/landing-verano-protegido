@@ -1,0 +1,170 @@
+/* Skin Analyzer */
+
+.skin {
+  background: var(--crema);
+  padding: 16px 0;
+}
+
+.skin__caja {
+  position: relative;
+  aspect-ratio: 1200/344.6;
+  container-type: inline-size;
+}
+
+.skin__fondo {
+  position: absolute;
+  inset: 19.44% 0 20.2%;
+  border-radius: var(--r-card);
+  background: linear-gradient(90deg, #fb7fcf -9.6%, #fb51bd 23.3%, #f4d182 100%, #edb2d1 100%);
+}
+
+.skin__texto {
+  position: absolute;
+  left: 3.5%;
+  top: 28.7%;
+  color: var(--blanco);
+}
+
+.skin h2 {
+  font: 400 min(38px, 3.1667cqw)/1.135 var(--f-titulo);
+  white-space: nowrap;
+}
+
+.skin strong {
+  font-weight: 700;
+}
+
+.skin__btn {
+  margin-top: 20px;
+  height: 48px;
+  padding: 0 44px;
+  border: 2px solid var(--blanco);
+  border-radius: 70px;
+  background: rgb(0 0 0/0.25);
+  color: var(--blanco);
+  font: 600 20px/24px var(--f-titulo);
+}
+
+.skin__btn:hover {
+  background: rgb(0 0 0/0.38);
+}
+
+.skin__tel {
+  position: absolute;
+  left: 58.33%;
+  top: 0;
+  width: 38.375%;
+  height: auto;
+}
+
+.skin__chispa {
+  position: absolute;
+  font-size: min(52px, 4.35cqw);
+  line-height: 1;
+}
+
+.skin__chispa--1 {
+  left: 94.1%;
+  top: 29.5%;
+}
+
+.skin__chispa--2 {
+  left: 55.1%;
+  top: 60.6%;
+  font-size: min(68px, 5.69cqw);
+}
+
+@media (max-width: 899px) {
+  .skin {
+    padding: 40px 0;
+  }
+
+  .skin__caja {
+    aspect-ratio: auto;
+    height: 420px;
+    overflow: hidden;
+    border-radius: var(--r-card);
+  }
+
+  .skin__fondo {
+    inset: 0;
+  }
+
+  .skin__texto {
+    position: static;
+  }
+
+  .skin h2 {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    font-size: 32px;
+    line-height: 44px;
+    white-space: normal;
+    max-width: 420px;
+  }
+
+  .skin h2 br {
+    display: none;
+  }
+
+  .skin__btn {
+    position: absolute;
+    left: 20px;
+    bottom: 28px;
+    z-index: 2;
+    margin: 0;
+    padding: 0 28px;
+    font-size: 17px;
+    background: rgb(0 0 0/0.35);
+  }
+
+  .skin__tel {
+    left: auto;
+    top: auto;
+    right: -6px;
+    bottom: -8px;
+    width: 300px;
+    max-width: none;
+  }
+
+  .skin__chispa--1 {
+    left: auto;
+    right: 40px;
+    top: 32px;
+    font-size: 34px;
+  }
+
+  .skin__chispa--2 {
+    left: 18px;
+    top: auto;
+    bottom: 92px;
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 559px) {
+  .skin {
+    padding: 40px 0;
+  }
+
+  .skin__caja {
+    height: 484px;
+  }
+
+  .skin h2 {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .skin__tel {
+    width: min(300px, 88%);
+  }
+
+  .skin__chispa--1 {
+    right: 28px;
+    top: 122px;
+  }
+}
