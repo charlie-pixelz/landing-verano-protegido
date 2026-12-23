@@ -27,7 +27,8 @@
         <span class="marca__sol"><span class="ic" data-ic="sol"></span></span>
         <span class="marca__texto">Verano protegido</span>
       </a>
-      <nav aria-label="Secciones">
+      <button type="button" class="hamburguesa" id="hamburguesa" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="abrir" d="M3 6h18M3 12h18M3 18h18"/><path class="cerrar" d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <nav aria-label="Secciones" id="menu">
         <a href="#productos">Productos</a>
         <a href="#mas-vendidos">Más vendidos</a>
         <a href="#encuentra-tu-protector">Encuentra tu protector</a>
@@ -38,7 +39,6 @@
 </div>
 
 <main id="contenido" tabindex="-1">
-  <!-- ZONA ABIERTA: entrada del hero (sol, productos en cascada, badge) -->
   <section class="hero" id="inicio" aria-labelledby="t-hero">
     <div class="hero__caja cont">
       <div class="hero__fondo" aria-hidden="true"></div>
@@ -67,7 +67,6 @@
       <h2 class="titulo" id="t-productos">Protección para cada necesidad</h2>
       <p class="bajada">Elige por zona del cuerpo o por tipo de uso. Precios exclusivos de la tienda online.</p>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar productos"></div>
-      <!-- ZONA ABIERTA: transición al filtrar -->
       <ul class="grilla" id="grilla"></ul>
       <p class="solo-lector" id="conteo" aria-live="polite"></p>
       <div class="centro"><button type="button" class="btn btn--sec" id="ver-mas">Ver más productos <span class="ic" data-ic="chevron-abajo"></span></button></div>
@@ -92,26 +91,26 @@
       <ul class="marcas__grilla">
         <li class="banner banner--ancho">
           <span class="caja" style="--x:20;--y:35;--w:150;--h:85"><img src="/img/logo-purest.webp" alt="The Purest Solutions" width="217" height="164" loading="lazy" style="left:13.7%;top:1.6%;width:72.5%"></span>
-          <img src="/img/marca-purest-1.webp" alt="" width="230" height="527" loading="lazy" style="--x:249.2;--y:-61.6;--w:114.8">
-          <img src="/img/marca-purest-2.webp" alt="" width="237" height="534" loading="lazy" style="--x:337.9;--y:-34.6;--w:118.5">
+          <img src="/img/marca-purest-1.webp" alt="" width="230" height="527" loading="lazy" style="--x:249.2;--y:-61.6;--w:114.8;--mx:192;--my:16;--mw:76">
+          <img src="/img/marca-purest-2.webp" alt="" width="237" height="534" loading="lazy" style="--x:337.9;--y:-34.6;--w:118.5;--mx:250;--my:6;--mw:82">
         </li>
         <li class="banner banner--ancho">
           <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="/img/logo-esthederm.webp" alt="Institut Esthederm" width="300" height="190" loading="lazy" style="left:0;top:0;width:100%"></span>
-          <img src="/img/marca-esthederm.webp" alt="" width="361" height="422" loading="lazy" style="--x:198.1;--y:-65;--w:302">
+          <img src="/img/marca-esthederm.webp" alt="" width="361" height="422" loading="lazy" style="--x:198.1;--y:-65;--w:302;--mx:128;--my:-48;--mw:240">
         </li>
         <li class="banner banner--rosa">
-          <img src="/img/marca-empirica.webp" alt="" width="390" height="430" loading="lazy" style="--x:175.1;--y:-15;--w:195">
+          <img src="/img/marca-empirica.webp" alt="" width="390" height="430" loading="lazy" style="--x:175.1;--y:-15;--w:195;--mx:155;--my:-12;--mw:185">
           <span class="caja" style="--x:31.7;--y:35;--w:150;--h:96"><img src="/img/logo-empirica.webp" alt="Empírica" width="468" height="183" loading="lazy" style="left:10.9%;top:26%;width:78.2%"></span>
         </li>
         <li class="banner">
           <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="/img/logo-bioderma.webp" alt="Bioderma" width="219" height="166" loading="lazy" style="left:13.5%;top:6.2%;width:73%"></span>
-          <img src="/img/marca-bioderma-1.webp" alt="" width="202" height="466" loading="lazy" style="--x:201;--y:-31;--w:101">
-          <img src="/img/marca-bioderma-2.webp" alt="" width="144" height="270" loading="lazy" style="--x:282;--y:21;--w:72">
+          <img src="/img/marca-bioderma-1.webp" alt="" width="202" height="466" loading="lazy" style="--x:201;--y:-31;--w:101;--mx:192;--my:-10;--mw:88">
+          <img src="/img/marca-bioderma-2.webp" alt="" width="144" height="270" loading="lazy" style="--x:282;--y:21;--w:72;--mx:266;--my:38;--mw:62">
         </li>
         <li class="banner">
           <span class="caja" style="--x:20;--y:35;--w:150;--h:95"><img src="/img/logo-martiderm.webp" alt="Martiderm" width="186" height="122" loading="lazy" style="left:19%;top:18%;width:62%"></span>
-          <img src="/img/marca-martiderm-1.webp" alt="" width="158" height="286" loading="lazy" style="--x:194.7;--y:11.9;--w:79">
-          <img src="/img/marca-martiderm-2.webp" alt="" width="184" height="368" loading="lazy" style="--x:270.7;--y:11.9;--w:92">
+          <img src="/img/marca-martiderm-1.webp" alt="" width="158" height="286" loading="lazy" style="--x:194.7;--y:11.9;--w:79;--mx:188;--mw:74">
+          <img src="/img/marca-martiderm-2.webp" alt="" width="184" height="368" loading="lazy" style="--x:270.7;--y:11.9;--w:92;--mx:258;--mw:84">
         </li>
       </ul>
       <div class="centro"><button type="button" class="btn marcas__todas" data-demo>Ver todas las marcas</button></div>
@@ -122,10 +121,13 @@
     <div class="skin__caja cont">
       <div class="skin__fondo" aria-hidden="true"></div>
       <div class="skin__texto">
-        <h2 id="t-skin">Encuentra la <strong>rutina perfecta<br>para tu piel</strong> con Skin Analyzer</h2>
+        <h2 id="t-skin">Encuentra la <strong>rutina perfecta <br>para tu piel</strong> con Skin Analyzer</h2>
         <button type="button" class="skin__btn" data-demo>Analizar mi piel</button>
       </div>
-      <img class="skin__tel" src="/img/skin-analyzer-telefonos.webp" alt="Pantallas de Skin Analyzer en tres teléfonos" width="884" height="626" loading="lazy">
+      <picture>
+        <source media="(max-width: 899px)" srcset="/img/skin-telefonos-mobile.webp" width="564" height="689">
+        <img class="skin__tel" src="/img/skin-analyzer-telefonos.webp" alt="Pantallas de Skin Analyzer en tres teléfonos" width="884" height="626" loading="lazy">
+      </picture>
       <span class="skin__chispa skin__chispa--1" aria-hidden="true">✨</span>
       <span class="skin__chispa skin__chispa--2" aria-hidden="true">✨</span>
     </div>
@@ -143,7 +145,6 @@
           <li><span class="quiz__ic"><span class="ic" data-ic="cuerpo"></span></span><span><strong>Zona del cuerpo</strong>Rostro, cuerpo o ambos</span></li>
         </ul>
       </div>
-      <!-- ZONA ABIERTA: progreso, feedback de selección, transición y resultado -->
       <div class="quiz__panel" id="quiz"></div>
     </div>
   </section>

@@ -6,9 +6,12 @@ import faq from './data/faq.json';
 import { contar, filtrar } from './logic.js';
 import { card, ic, pintarIconos, toast } from './ui.js';
 import { iniciarQuiz } from './quiz.js';
+import { transicion } from './flip.js';
 
 const $ = (s) => document.querySelector(s);
 const VISIBLES = 4;
+const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
 
 pintarIconos(document);
 
@@ -27,10 +30,17 @@ let expandido = false;
 $('#filtros').innerHTML = Object.entries(nombres).map(([id, n]) =>
   `<button type="button" class="tab" data-filtro="${id}" aria-pressed="${id === filtro}">${n} <span class="tab__n">${totales[id]}</span></button>`).join('');
 
+/* Un nodo por producto: la transición necesita que las cards que se quedan sean las mismas */
+const nodos = new Map(productos.map((p) => {
+  const t = document.createElement('template');
+  t.innerHTML = card(p);
+  return [p.id, t.content.firstElementChild];
+}));
+
 function pintarGrilla() {
   const lista = filtrar(productos, filtro);
   const visibles = expandido ? lista : lista.slice(0, VISIBLES);
-  $('#grilla').innerHTML = visibles.map(card).join('');
+  transicion($('#grilla'), visibles.map((p) => nodos.get(p.id)), !reducido.matches);
   $('#ver-mas').hidden = visibles.length === lista.length;
   $('#conteo').textContent = `Mostrando ${visibles.length} de ${lista.length} productos`;
 }
@@ -41,18 +51,14 @@ $('#filtros').addEventListener('click', (e) => {
   filtro = b.dataset.filtro;
   expandido = false;
   document.querySelectorAll('[data-filtro]').forEach((t) => t.setAttribute('aria-pressed', t === b));
-  const g = $('#grilla');
   pintarGrilla();
-  /* ZONA ABIERTA: transición al filtrar (hoy: fade simple) */
-  g.classList.remove('entra');
-  void g.offsetWidth;
-  g.classList.add('entra');
+  b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reducido.matches ? 'auto' : 'smooth' });
 });
 
 $('#ver-mas').addEventListener('click', () => {
   expandido = true;
   pintarGrilla();
-  $('#grilla').children[VISIBLES]?.focus();
+  $('#grilla').querySelectorAll('.card:not(.card--sale)')[VISIBLES]?.focus({ preventScroll: true });
 });
 pintarGrilla();
 
@@ -61,9 +67,8 @@ const vendidos = ['eucerin-oil-control', 'isdin-after-sun', 'laroche-ninos', 'eu
 const carrusel = $('#carrusel');
 carrusel.innerHTML = vendidos.map((id) => card(productos.find((p) => p.id === id))).join('');
 
-const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 const mover = (dir) => {
-  const paso = carrusel.firstElementChild.offsetWidth + 24;
+  const paso = carrusel.firstElementChild.offsetWidth + parseFloat(getComputedStyle(carrusel).columnGap);
   carrusel.scrollBy({ left: dir * paso, behavior: reducido.matches ? 'auto' : 'smooth' });
 };
 const estadoFlechas = () => {
@@ -103,8 +108,25 @@ $('#faq').addEventListener('click', (e) => {
 
 iniciarQuiz($('#quiz'), quizData, productos);
 
-/* Header fijo al pasar el hero + sección visible */
+/* Menú mobile */
 const header = $('#header');
+const boton = $('#hamburguesa');
+const menu = (abrir) => {
+  boton.setAttribute('aria-expanded', abrir);
+  header.classList.toggle('abierto', abrir);
+};
+boton.addEventListener('click', () => menu(boton.getAttribute('aria-expanded') !== 'true'));
+$('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
+document.addEventListener('pointerdown', (e) => { if (!header.contains(e.target)) menu(false); });
+header.addEventListener('focusout', (e) => { if (e.relatedTarget && !header.contains(e.relatedTarget)) menu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || boton.getAttribute('aria-expanded') !== 'true') return;
+  menu(false);
+  boton.focus();
+});
+matchMedia('(min-width: 900px)').addEventListener('change', () => menu(false));
+
+/* Header fijo al pasar el hero + sección visible */
 const enlaces = [...header.querySelectorAll('nav a')];
 const secciones = [...document.querySelectorAll('main > section')];
 function alDesplazar() {
