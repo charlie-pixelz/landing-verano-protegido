@@ -39,9 +39,10 @@ tests/          tests con el runner de Node
 - Se usa completa con teclado, con foco visible y manejo del foco al cambiar de paso en el quiz.
 - Las animaciones respetan `prefers-reduced-motion`.
 
-## Contenido propuesto por Charlie
+## Contenido propuesto
 
 4 respuestas de las preguntas frecuentes, las reglas del quiz y las categorías de los productos.
+Redactado con ayuda de Claude y revisado por Charlie.
 
 ## Uso de IA
 
